@@ -1,0 +1,190 @@
+/* Embroidery Table: the few parts the Separation Table's bench.css has no style for. Everything else is bench.css, so
+   the tables look and work the same. 369: spacing in 3s, 1px rules, no radius. */
+.filecard2{border:1px solid var(--line);padding:9px;display:grid;gap:3px}
+.filecard2 b{font-size:14px;overflow-wrap:anywhere}
+textarea{font:inherit;font-size:14px;color:var(--fg);background:var(--surface);border:1px solid var(--line);padding:6px 9px;width:100%;resize:vertical}
+#goods.seg,#view.seg{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr))}
+#view.seg{--n:4;width:100%}
+#goods.seg button,#view.seg button{height:36px}
+.facts{list-style:none;margin:0;padding:0;display:grid;font-size:13px;border:1px solid var(--line);background:var(--surface)}
+.facts li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:9px;padding:5px 9px;border-bottom:1px solid var(--dim)}
+.facts li:last-child{border-bottom:0}
+.facts li span:first-child{color:var(--muted)}
+.facts li.bad span:last-child{color:var(--red);font-weight:700}
+.links{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13px}
+.links a{color:var(--fg)}
+/* the verdict in the rating row */
+.drate .mrde{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.drate .mrchk.warn{color:var(--gold)}
+/* the colour sequence under the numbers */
+.colours{list-style:none;margin:0;padding:9px;display:grid;gap:3px;font-size:13px;font-variant-numeric:tabular-nums}
+.colours li{display:grid;grid-template-columns:22px 18px minmax(0,1fr) auto;gap:9px;align-items:center}
+.colours li i{width:18px;height:18px;border:1px solid var(--line);display:block}
+.colours li span:last-child{color:var(--muted)}
+/* pre-flight rows: the Show button on the right of the fault */
+.checks .ck .ckhead{display:flex;justify-content:space-between;align-items:center;gap:9px}
+.checks .ck.ok{border-color:var(--green)}.checks .ck.ok > b{color:var(--green)}
+.checks .ck.info{border-color:var(--line)}.checks .ck.info > b{color:var(--fg)}
+.checks .ck .ckshow{height:27px;padding:0 9px;font-size:11px;letter-spacing:.08em;flex:none}
+.checks .ck .ckshow[aria-pressed=true]{background:var(--fg);color:var(--surface)}
+.stepfoot .foot{margin:0;flex:1 1 100%}
+/* no job tabs: the workspace pins at the top of the screen, not under a tab strip */
+@media (max-width:960px){.pane.work > .square{top:var(--pin,0px)}.mhead .tseg{display:flex}}
+@media (min-width:961px){.mhead{display:none}}
+/* pre-flight: cards only, no outer rule */
+#pfList.checks{border:0;padding:0}
+/* the stitch timeline: play, the slider over the sewing order, and where the needle is */
+.timeline{display:grid;grid-template-columns:36px minmax(0,1fr);gap:3px 9px;align-items:center;padding-top:9px}
+.timeline button{height:36px;padding:0;font-size:14px}
+.timeline input[type=range]{width:100%;margin:0}
+.timeline output{grid-column:1 / -1;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* ───── the tool strip: a slim column of tools on the canvas's left edge, as in Photoshop and ZigZag ───── */
+.toolstrip{position:absolute;z-index:5;left:9px;top:9px;display:flex;flex-direction:column;gap:2px;padding:3px;background:var(--surface);border:1px solid var(--line);box-shadow:0 1px 3px #0003}
+.toolstrip .tool{width:33px;height:33px;padding:0;display:grid;place-items:center;border:0;background:transparent;color:var(--fg)}
+.toolstrip .tool:hover{background:var(--hover)}
+.toolstrip .tool[aria-pressed=true]{background:var(--fg);color:var(--surface)}
+.toolstrip .tool:disabled{opacity:.35}
+.toolstrip .sep{display:block;height:1px;margin:2px 3px;background:var(--line)}
+/* a short workspace: the strip goes on in a second column rather than past the bottom */
+@media (min-width:961px){
+  .toolstrip{flex-wrap:wrap;max-height:calc(100% - 18px);align-content:flex-start;column-gap:2px}
+  .toolstrip .sep{width:33px}
+}
+.toolstrip.noart [data-art],.toolstrip.noart .sep.art{display:none}
+.zoombadge{position:absolute;z-index:3;right:9px;bottom:9px;background:var(--surface);color:var(--fg);border:1px solid var(--line);font-size:12px;line-height:18px;padding:0 6px;font-variant-numeric:tabular-nums;pointer-events:none}
+.square canvas.hand{cursor:grab}.square canvas.hand.drag{cursor:grabbing}
+.square canvas.select{cursor:default}
+/* ───── the dock: Layers and Stitch panels on the right, each with a header that folds it ───── */
+.v3 > .pane.dock{padding:9px;gap:9px;background:var(--page)}
+.panel{border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;min-height:0}
+.phead{display:flex;align-items:center;gap:9px;width:100%;height:33px;padding:0 9px;border:0;border-bottom:1px solid var(--line);background:var(--stripe);color:var(--fg);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-align:left}
+.phead .pcount{flex:1;min-width:0;text-align:right;font-weight:400;letter-spacing:0;text-transform:none;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.phead[aria-expanded=false]{border-bottom:0}
+.phead[aria-expanded=false] .parr{transform:rotate(-90deg)}
+.pbody{padding:6px;display:grid;gap:6px}
+.pnote{margin:0;font-size:12px}
+.objs{list-style:none;margin:0;padding:0;display:grid;gap:2px;max-height:330px;overflow:auto}
+.objs li{display:grid;grid-template-columns:22px 16px minmax(0,1fr) 27px 27px 27px;gap:6px;align-items:center;border:1px solid transparent;padding:2px 2px 2px 4px;font-size:13px;cursor:pointer}
+.objs li:hover{background:var(--hover)}
+.objs li[aria-selected=true]{border-color:var(--fg);background:var(--hover)}
+.objs li.off{opacity:.5}
+.objs li i{width:16px;height:16px;border:1px solid var(--line);display:block}
+.objs li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.objs li button{height:24px;padding:0;font-size:12px;border-color:transparent;background:transparent}
+.objs li button:hover:not(:disabled){border-color:var(--line)}
+.objs li input{margin:0}
+.objedit{display:grid;gap:9px}
+.objedit .row.thread{align-items:center;gap:9px;flex-wrap:nowrap}
+#oeColor{width:42px;height:30px;padding:0;flex:none}
+#oeFields{gap:9px}
+#oeFields .field{margin:0}
+#oeFields input[type=number],#oeFields select{height:30px}
+/* phones: the panels sit under the workspace; the tool strip lies along the top */
+@media (max-width:960px){
+  .v3 > .pane.dock{order:0;padding:9px 12px 0}
+  .toolstrip{flex-direction:row;flex-wrap:wrap;left:6px;right:6px;top:6px;justify-content:flex-start}
+  .toolstrip .sep{width:1px;height:auto;margin:3px 2px}
+  .toolstrip .tool{width:36px;height:36px}
+}
+/* Transform panel: X Y / W H / angle and keep proportions */
+.tfgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px 9px;align-items:end}
+.tfgrid .field{margin:0;display:grid;gap:3px}
+.tfgrid input[type=number]{height:30px;width:100%}
+.tfgrid .tfkeep{align-self:center;font-size:13px}
+.tfgrid .tfreset{grid-column:1 / -1}
+.square canvas.move{cursor:move}
+/* fabric colours under the views: the garment the thread is shown on */
+.viewbar{flex-wrap:wrap;gap:6px}
+/* the Density view's key: blue for ordinary coverage, the status colours past the thresholds, each with its words */
+.dlegend{display:flex;flex-wrap:wrap;gap:3px 12px;width:100%;font-size:12px;color:var(--fg)}
+.dlegend[hidden]{display:none}
+.dlegend span{display:inline-flex;align-items:center;gap:6px}
+.dlegend i{display:inline-block;width:12px;height:12px;border-radius:2px;flex:none}
+.fabrics{display:flex;gap:4px;flex-wrap:wrap;align-items:center;width:100%}
+.fabrics button{width:27px;height:27px;padding:3px;border:1px solid var(--line);background:var(--surface)}
+.fabrics button i{display:block;width:100%;height:100%;border:1px solid #0002}
+.fabrics button[aria-pressed=true]{outline:2px solid var(--fg);outline-offset:1px}
+/* ───── measure, grid, rulers and units ───── */
+.square canvas.measure{cursor:crosshair}
+.viewbar .fabrics{width:auto;flex:1 1 auto}
+.viewbar .units{display:flex;align-items:center;gap:6px;margin-left:auto}
+.viewbar .units .lab{margin:0}
+.viewbar .units select{height:27px;width:auto;padding:0 6px}
+/* the art clear of the tool strip, so the rulers show: on its right on a computer, under it (one scrolling row) on a phone */
+.square{--fitpad:45px 45px 45px 57px}
+/* a workspace too short for the strip in one column: room for its two */
+@media (min-width:961px) and (max-height:1080px){.square{--fitpad:45px 45px 45px 99px}.square .sizebadge{left:99px}}
+@media (min-width:961px) and (min-height:1081px){.square .sizebadge{left:57px}}
+@media (max-width:960px){
+  .square{--fitpad:51px 9px 9px}
+  .toolstrip{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .toolstrip .tool{flex:none}
+}
+/* Stitch panel: the style menu, advanced settings, and a dot on a setting changed from its default */
+#oeKind{width:100%;height:30px}
+.objedit .advrow{align-items:center;font-size:13px}
+.lyacts.oeacts{grid-template-columns:repeat(3,minmax(0,1fr))}
+#oeStyleNote:empty{display:none}
+.swatches{border:1px solid var(--line);padding:6px 9px}
+.swatches summary{cursor:pointer;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.swatches[open] summary{margin-bottom:6px}
+.swgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 9px;margin:6px 0 9px}
+.swgrid .swkey{grid-column:1/-1}
+.swgrid select{width:100%}
+#swMake{width:100%}
+#swNote:empty{display:none}
+.sewopts{display:flex;flex-wrap:wrap;gap:3px 15px;font-size:13px}
+#oeEnds{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 9px}
+.chg{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-left:6px;vertical-align:middle}
+/* ───── direct selection and lasso ───── */
+.square canvas.lasso{cursor:crosshair}
+/* ───── lock, duplicate, copy, paste, delete ───── */
+.objs li button.lock{display:grid;place-items:center;color:var(--muted)}
+.objs li button.lock[aria-pressed=true]{color:var(--fg)}
+.objs li:not(:hover) button.lock[aria-pressed=false]{opacity:.45}
+.lyacts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+.lyacts button{height:27px;padding:0 3px;font-size:11px;letter-spacing:.06em}
+/* ───── shapes: the tool's options over the canvas's top right ───── */
+.square canvas.shape{cursor:crosshair}
+.shapebar{position:absolute;z-index:5;right:9px;top:9px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:3px;background:var(--surface);border:1px solid var(--line);box-shadow:0 1px 3px #0003;max-width:calc(100% - 66px)}
+.shapebar[hidden]{display:none}
+.shapebar .seg button{height:27px;padding:0 6px;font-size:11px}
+.shapebar .sbopt{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--muted)}
+.shapebar .sbopt input{width:54px;height:27px}
+.shapebar input[type=color]{width:33px;height:27px;padding:0}
+@media (max-width:960px){.shapebar{top:51px;right:6px;left:6px;max-width:none;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.shapebar > *{flex:none}}
+/* ───── Path panel: combine, offset, simplify, clean up ───── */
+.ptgrid{display:grid;gap:6px}
+.ptgrid .field{margin:0;display:grid;gap:3px}
+.ptgrid select,.ptgrid input[type=number]{height:30px;width:100%}
+.ptbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+.ptbtns button,.ptrow button,#ptSimplify{height:30px;padding:0 6px;font-size:11px;letter-spacing:.06em}
+.ptrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:end}
+.ptrow .small{margin:0;align-self:center}
+/* ───── Projects: save, open, and the restored-autosave note ───── */
+.restored{display:flex;align-items:center;justify-content:space-between;gap:9px;border:1px solid var(--line);background:var(--stripe);padding:6px 6px 6px 9px;font-size:13px}
+.restored[hidden]{display:none}
+.restored button{height:30px;padding:0 9px;font-size:11px;letter-spacing:.06em;flex:none}
+.projrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+/* ───── Fix: stitch-file fixes under the pre-flight ───── */
+.fixbox{display:grid;gap:9px;border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
+.fixbox > .small{margin:0}
+.fixbtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.fixbtns button,.fixblock button{height:auto;min-height:33px;padding:4px 6px;font-size:11px;letter-spacing:.06em;line-height:1.25}
+.fixbox .field{margin:0;display:grid;gap:3px}
+.fixblock{display:grid;grid-template-columns:42px repeat(3,minmax(0,1fr));gap:4px}
+.fixblock input[type=color]{width:42px;height:33px;padding:0}
+/* ───── Design panel and the dialogs over the page (Simplify design) ───── */
+.dsbtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+.dsbtns button{height:30px;padding:0 6px;font-size:11px;letter-spacing:.06em}
+dialog.etdlg{width:min(480px,calc(100vw - 24px));max-height:calc(100vh - 48px);padding:15px;box-sizing:border-box;border:1px solid var(--fg);background:var(--surface);color:var(--fg)}
+dialog.etdlg::backdrop{background:var(--scrim)}
+.dlgform{display:grid;gap:12px}
+.dlgform h2{margin:0;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+.dlgform > .small{margin:0}
+.dlgopt{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:3px 9px;align-items:end;border-top:1px solid var(--line);padding-top:9px}
+.dlgopt .field{margin:0;display:grid;gap:3px}
+.dlgopt input[type=number]{height:30px;width:100%}
+.dlgopt > .small{grid-column:1 / -1;margin:0}
+.dlgbtns{justify-content:flex-end;gap:6px}
+@media (max-width:960px){dialog.etdlg{margin:auto 0 0;width:100vw;max-width:100vw;max-height:86vh;border-width:2px 0 0}}

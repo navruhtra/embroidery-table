@@ -1,0 +1,29 @@
+{
+  "name": "embroidery-table",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Turn SVG art into machine embroidery files, or check a stitch file before it runs: the right file for your machine, a pre-flight check and a job sheet. In the browser.",
+  "homepage": "https://americandreamnetwork.us/tools/embroidery/machine-embroidery/embroidery-table",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/navruhtra/embroidery-table.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup": "node scripts/fetch-vendor.mjs",
+    "start": "node scripts/server.cjs",
+    "test": "node --test tests/*.test.mjs",
+    "setup:bench": "python3 -m venv .venv && .venv/bin/pip install --quiet pyembroidery==1.5.1",
+    "benchmark": "PATH=.venv/bin:$PATH node benchmark/make-expected.mjs && git diff --exit-code tests/expected/reference.json",
+    "setup:e2e": "npm install --no-save --no-package-lock --silent --prefix .cache/pw playwright@1.49.1 && npx --prefix .cache/pw playwright install chromium",
+    "e2e": "NODE_PATH=.cache/pw/node_modules:$NODE_PATH node tests/page.cjs",
+    "shots": "NODE_PATH=.cache/pw/node_modules:$NODE_PATH node scripts/shots.cjs",
+    "notices": "node scripts/notices.mjs",
+    "convert": "node src/cli/convert.mjs",
+    "release:check": "node scripts/release.mjs check"
+  },
+  "license": "MIT"
+}

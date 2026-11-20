@@ -1,0 +1,106 @@
+{
+  "referee": "pyembroidery 1.5.1",
+  "files": {
+    "Embroidermodder.EXP": {
+      "commands": 3485,
+      "stitches": 3408,
+      "jumps": 76,
+      "trims": 0,
+      "stops": 0,
+      "colourChanges": 0,
+      "threads": [],
+      "sha256": "99a5c9f4289b6c5d80db993a70aa6b59f27a9e32ee8bc973ac398a01f22f355c"
+    },
+    "Embroidermodder.PES": {
+      "commands": 3411,
+      "stitches": 3407,
+      "jumps": 2,
+      "trims": 1,
+      "stops": 0,
+      "colourChanges": 0,
+      "threads": [
+        "#0e1f7c"
+      ],
+      "sha256": "e8ea8ea3912df8f651d09683172a895ccc5452ee4a1ab9a3d0c87b6cbf87f198"
+    },
+    "Star.DST": {
+      "commands": 2557,
+      "stitches": 2550,
+      "jumps": 5,
+      "trims": 0,
+      "stops": 0,
+      "colourChanges": 1,
+      "threads": [],
+      "sha256": "f7fee48f9d0054d4d2a398924db60dcc723dd16bd24b06e1ae0da5b13fcc3ce2"
+    },
+    "Star.EXP": {
+      "commands": 2557,
+      "stitches": 2555,
+      "jumps": 0,
+      "trims": 0,
+      "stops": 0,
+      "colourChanges": 1,
+      "threads": [],
+      "sha256": "f9d4244e7af2055328d82d5bf88e3218ee7f5d4cb81af114a32fb5899aef7ab6"
+    },
+    "Star.JEF": {
+      "commands": 2543,
+      "stitches": 2540,
+      "jumps": 1,
+      "trims": 0,
+      "stops": 0,
+      "colourChanges": 1,
+      "threads": [
+        "#e3311f",
+        "#fffff2"
+      ],
+      "sha256": "41be7c90804fd3cddd51e6c4830908129ea2325a82eb82b5faf4378d8681d0dd"
+    },
+    "Star.pes": {
+      "commands": 2554,
+      "stitches": 2550,
+      "jumps": 2,
+      "trims": 0,
+      "stops": 0,
+      "colourChanges": 1,
+      "threads": [
+        "#ed171f",
+        "#f0f0f0"
+      ],
+      "sha256": "53dc07436dda5f475ae6d60e07a53e671f79e70e2351d2b971298184819cb815"
+    },
+    "Star.u01": {
+      "commands": 2557,
+      "stitches": 2550,
+      "jumps": 5,
+      "trims": 0,
+      "stops": 0,
+      "colourChanges": 1,
+      "threads": [],
+      "sha256": "f7fee48f9d0054d4d2a398924db60dcc723dd16bd24b06e1ae0da5b13fcc3ce2"
+    },
+    "Star.xxx": {
+      "commands": 2557,
+      "stitches": 2550,
+      "jumps": 5,
+      "trims": 0,
+      "stops": 0,
+      "colourChanges": 1,
+      "threads": [
+        "#000000",
+        "#ff2020"
+      ],
+      "sha256": "f7fee48f9d0054d4d2a398924db60dcc723dd16bd24b06e1ae0da5b13fcc3ce2"
+    },
+    "shamrockin.dst": {
+      "commands": 1476,
+      "stitches": 1473,
+      "jumps": 2,
+      "trims": 0,
+      "stops": 0,
+      "colourChanges": 0,
+      "threads": [],
+      "sha256": "a1ae330c9a1340312c74ff77c25d4401fd0ce75cf0063b7a2901e8dd1689aa71"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+Embroidery Table
+Copyright (c) 2026 American Dream Network. MIT License.
+
+Third-party work used:
+
+- pyembroidery 1.5.1, Copyright (c) 2018 Tatarize, MIT License. https://github.com/EmbroidePy/pyembroidery
+  The DST, EXP, JEF, PES/PEC and VP3 readers and writers in src/engine/formats/ are ported from its readers and
+  writers; the Brother (PEC) and Janome (JEF) thread palettes in src/engine/threads.js are its tables; the trim
+  rule in src/engine/pattern.js is its interpolate_trims; the INF writer (src/engine/formats/inf.js) is its InfWriter. It is also the test referee (benchmark/referee.py),
+  not shipped.
+- ZigZag 0.1.6, Copyright its authors, Apache License 2.0. https://github.com/simpsoka/zigzag
+  Methods followed (code written fresh, not copied): hidden travel on a grid of ground still to be covered,
+  kept off its edge (src/engine/route.js, after its route.rs); crossing a few just-sewn rows counts as hidden
+  (its FEW_ROWS); fill sections ordered for fewest cuts (its section_order); satin short stitches on crowded
+  rails with the 2-4-8 pattern and auto spacing by width (src/engine/stitches/satin.js, after its satin.rs).
+  It is also the benchmark (benchmark/zigzag.mjs), not shipped.
+- Embroidermodder test files (test-files/), zlib License. https://github.com/Embroidermodder/Embroidermodder
+- polygon-clipping 0.15.7, Copyright (c) 2018 Mike Fogel and (c) 2016 Alexander Milevski, MIT License.
+  https://github.com/mfogel/polygon-clipping
+  Vendored in src/vendor/polygon-clipping/ (its dist/polygon-clipping.esm.js, licence in LICENSE.md) for the
+  Path panel's unite, minus front and intersect (src/paths.js). Only its two import lines were changed, to load the
+  two files below by relative path.
+- splaytree 3.1.2, Copyright (c) 2019 Alexander Milevski, MIT License (includes a tslib helper, Copyright
+  Microsoft Corporation, Apache License 2.0). https://github.com/w8r/splay-tree
+  Vendored as src/vendor/polygon-clipping/splaytree.esm.js (its dist/splay.esm.js), licence in LICENSE-splaytree.md.
+- robust-predicates 3.0.2, by Vladimir Agafonkin after Jonathan Shewchuk's predicates, released into the public
+  domain (The Unlicense). https://github.com/mourner/robust-predicates
+  Vendored as src/vendor/polygon-clipping/robust-predicates/ (its esm/orient2d.js and esm/util.js), licence in LICENSE.
+- Separation Table (American Dream Network), MIT License. https://github.com/navruhtra/separation-table
+  Its stylesheet (src/bench.css) is the page's base styles. `npm run setup` downloads it at the commit pinned in
+  scripts/vendor-pins.mjs into src/vendor/separation-table/ and checks it against src/vendor.sha256.
+
+Every licence text is in THIRD-PARTY-NOTICES.md.

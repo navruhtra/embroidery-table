@@ -1,0 +1,11 @@
+{
+  "name": "ADN Embroidery Table",
+  "short_name": "Embroidery Table",
+  "description": "Turn SVG art into machine embroidery files, or check a stitch file before it runs. Works offline; nothing is uploaded.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8eac7",
+  "theme_color": "#2a2a2d",
+  "icons": [{ "src": "assets/brand/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

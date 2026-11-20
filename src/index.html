@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ADN Embroidery Table</title>
+<meta name="description" content="Turn SVG art into machine embroidery files, or check a stitch file before it runs: the right file for your machine, a pre-flight check with the faults marked, and a job sheet. Your art stays on your computer.">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="vendor/separation-table/bench.css">
+<link rel="stylesheet" href="page.css">
+<script type="module" src="page.js"></script>
+</head>
+<body>
+<header class="mhead"><b>Embroidery Table</b><div class="seg tseg" id="mTheme" role="group" aria-label="Theme"><button type="button" data-t="light" aria-pressed="false">Light</button><button type="button" data-t="device" aria-pressed="false">Device</button><button type="button" data-t="dark" aria-pressed="false">Dark</button></div></header>
+<div class="v3 noside">
+<aside class="pane steps" id="paneSteps" aria-label="Steps">
+  <div class="brand"><div class="lab">ADN · machine embroidery</div><h1>Embroidery Table</h1></div>
+
+  <section class="sstep" id="step1" data-step="1" aria-labelledby="sth1">
+    <div class="sthead"><button type="button" class="stbtn" aria-expanded="false" aria-controls="step1Body"><span class="badge">1</span><span class="stt"><span class="sttitle" id="sth1">Design</span><span class="stsum" id="sum1"></span></span></button></div>
+    <div class="stbody" id="step1Body" hidden>
+      <p class="stlead">Drop SVG art, or a stitch file (DST, PES, PEC, EXP, JEF, VP3, U01, XXX) to check it. Nothing is uploaded.</p>
+      <div class="filecard2" id="fileCard" hidden><b id="fileName"></b><span class="small" id="fileKind"></span></div>
+      <div class="restored" id="restoreNote" role="status" hidden><span id="restoreText">Restored your last design.</span><button type="button" id="restoreDiscard">Discard</button></div>
+      <div class="row"><button type="button" id="pick">Choose a file</button><button type="button" class="linkbtn" id="trySample">Try the sample logo</button></div>
+      <div class="row projrow"><button type="button" id="projSave" disabled title="A .embtable.json file with the art, every edit, the order, the machine and the settings">Save project</button><button type="button" id="projOpen" title="Open a .embtable.json project">Open project</button></div>
+      <div id="artOpts" hidden>
+        <div class="two">
+          <div class="field"><label class="lab" for="widthMm">Width, mm</label><input type="number" id="widthMm" min="5" max="1000" step="1"></div>
+          <div class="field"><label class="lab" for="heightMm">Height, mm</label><input type="number" id="heightMm" min="5" max="1000" step="1"></div>
+        </div>
+        <div class="field"><label class="lab" for="fabricType">Fabric</label><select id="fabricType"></select></div>
+        <p class="small" id="fabricNote"></p>
+        <div class="field"><label class="lab" for="density">Fill rows</label><select id="density"><option value="" selected>As the fabric</option><option value="5">Light, 0.5 mm apart</option><option value="4">Standard, 0.4 mm apart</option><option value="3.5">Dense, 0.35 mm apart</option></select></div>
+        <p class="small">Fills become tatami, strokes 1 mm or wider become satin, thinner strokes a running stitch. Change how each object is sewn in the Layers and Stitch panels. Text must be converted to paths.</p>
+      </div>
+      <p class="small" id="fileNote"></p>
+      <button type="button" class="next" data-next="2">Next: Machine →</button>
+    </div>
+  </section>
+
+  <section class="sstep" id="step2" data-step="2" aria-labelledby="sth2">
+    <div class="sthead"><button type="button" class="stbtn" aria-expanded="false" aria-controls="step2Body"><span class="badge">2</span><span class="stt"><span class="sttitle" id="sth2">Machine</span><span class="stsum" id="sum2"></span></span></button></div>
+    <div class="stbody" id="step2Body" hidden>
+      <div class="field"><label class="lab" for="brand">Brand</label><select id="brand"></select></div>
+      <div class="field"><label class="lab" for="model">Model</label><select id="model"></select></div>
+      <div class="field"><span class="lab">Goods</span><div class="seg" id="goods" role="group" aria-label="Goods"><button type="button" data-g="flat" aria-pressed="true">Flat</button><button type="button" data-g="cap" aria-pressed="false">Cap</button></div></div>
+      <ul class="facts" id="machFacts"></ul>
+      <button type="button" class="next" data-next="3">Next: Pre-flight →</button>
+    </div>
+  </section>
+
+  <section class="sstep" id="step3" data-step="3" aria-labelledby="sth3">
+    <div class="sthead"><button type="button" class="stbtn" aria-expanded="false" aria-controls="step3Body"><span class="badge">3</span><span class="stt"><span class="sttitle" id="sth3">Pre-flight</span><span class="stsum" id="sum3"></span></span></button></div>
+    <div class="stbody" id="step3Body" hidden>
+      <p class="stlead">The file as your machine will read it, checked against the machine. Tap Show to mark the spots on the design.</p>
+      <div id="pfList" class="checks" role="status"></div>
+      <div class="fixbox" id="fixBox" hidden>
+        <div class="lab">Fix</div>
+        <p class="small">Each fix changes the stitches and checks the file again. Undo takes back the last one.</p>
+        <div class="fixbtns">
+          <button type="button" id="fxShort" title="Drop needle points closer than the machine's smallest stitch">Merge short stitches</button>
+          <button type="button" id="fxTrim" title="Cut the thread after the last stitch">Add the final trim</button>
+          <button type="button" id="fxLocks" title="Tie in and tie off each sewn piece that has no lock stitches">Add missing locks</button>
+          <button type="button" id="fxRotate" title="Turn the whole design 90° clockwise">Rotate 90°</button>
+          <button type="button" id="fxMirror" title="Mirror the whole design left to right">Mirror</button>
+          <button type="button" id="fxUndo" disabled>Undo fix</button>
+        </div>
+        <div class="field"><label class="lab" for="fxBlock">Colour block</label><select id="fxBlock"></select></div>
+        <div class="fixblock"><input type="color" id="fxColor" aria-label="Thread colour for this block" title="Thread colour for this block"><button type="button" id="fxEarlier">Earlier</button><button type="button" id="fxLater">Later</button><button type="button" id="fxDelete">Delete</button></div>
+        <p class="small" id="fxNote" role="status"></p>
+      </div>
+      <button type="button" class="next" data-next="4">Next: Files →</button>
+    </div>
+  </section>
+
+  <section class="sstep" id="step4" data-step="4" aria-labelledby="sth4">
+    <div class="sthead"><button type="button" class="stbtn" aria-expanded="false" aria-controls="step4Body"><span class="badge">4</span><span class="stt"><span class="sttitle" id="sth4">Files</span><span class="stsum" id="sum4"></span></span></button></div>
+    <div class="stbody" id="step4Body" hidden>
+      <div class="field"><label class="lab" for="baseName">File name</label><input type="text" id="baseName" maxlength="8" autocomplete="off" spellcheck="false"></div>
+      <div class="two">
+        <div class="field"><label class="lab" for="qty">Quantity</label><input type="number" id="qty" min="1" max="100000" step="1" value="1"></div>
+        <div class="field"><label class="lab" for="otherFmt">Other format</label><select id="otherFmt"><option value="">None</option><option value="dst">DST</option><option value="pes">PES</option><option value="pec">PEC</option><option value="exp">EXP</option><option value="jef">JEF</option><option value="vp3">VP3</option><option value="u01">U01</option><option value="xxx">XXX</option></select></div>
+      </div>
+      <div class="field"><label class="lab" for="notes">Job notes</label><textarea id="notes" rows="2" placeholder="Fabric, stabiliser, placement…"></textarea></div>
+      <div class="row"><button class="pri big" type="button" id="dlFiles" disabled>Download machine file</button></div>
+      <div class="row"><button type="button" id="dlSheet" disabled>Job sheet</button><button type="button" id="dlSvg" disabled>Preview SVG</button></div>
+      <ul class="links" id="links"></ul>
+      <p class="small">File names are 8 letters or digits, the safest for USB on every machine. Copy the file to a FAT32 USB stick.</p>
+    </div>
+  </section>
+  <div class="stepfoot"><div class="seg tseg" id="themeSeg" role="group" aria-label="Theme"><button type="button" data-t="light" aria-pressed="false">Light</button><button type="button" data-t="device" aria-pressed="false">Device</button><button type="button" data-t="dark" aria-pressed="false">Dark</button></div><p class="small foot">Embroidery Table · MIT License · free and open source. Not yet sewn out on every machine listed: test a new design on scrap first.</p></div>
+</aside>
+
+<main class="pane work" id="paneStage" aria-label="Workspace">
+  <div class="square" id="square">
+    <div class="toolstrip" id="toolStrip" role="toolbar" aria-label="Tools" aria-orientation="vertical" hidden><button type="button" class="tool" id="tSelect" title="Select (V)" aria-label="Select" aria-pressed="true" data-tool="select"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 3 L5 16 L8.5 12.5 L11 18 L13 17 L10.5 11.5 L15 11.5 Z" fill="currentColor"/></svg></button><button type="button" class="tool" id="tDirect" title="Direct selection: drag single points of an outline (A)" aria-label="Direct selection" aria-pressed="false" data-tool="direct" data-art><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 3 L5 16 L8.5 12.5 L11 18 L13 17 L10.5 11.5 L15 11.5 Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></button><button type="button" class="tool" id="tLasso" title="Lasso: draw round an object to pick it (Q)" aria-label="Lasso" aria-pressed="false" data-tool="lasso" data-art><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M10 3.5 C15 3.5 17.5 5.8 17.5 8.5 C17.5 11.2 14.5 13 10.5 13 C6.5 13 3 11.5 3 8.5 C3 5.6 6 3.5 10 3.5 Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.4 1.6"/><path d="M6.5 12.2 C5.5 14 6.5 15.5 8 15.5 C9.5 15.5 9.5 17.5 8 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button><button type="button" class="tool" id="tShape" title="Shapes: drag to draw a rectangle, ellipse, polygon, star or line (S; Shift: square or circle, Alt: from the centre)" aria-label="Shapes" aria-pressed="false" data-tool="shape" data-art><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><rect x="2.5" y="2.5" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12.5" cy="12.5" r="5" fill="currentColor"/></svg></button><button type="button" class="tool" id="tPen" title="Pen: click for corners, drag for curves; click the first point to close a shape, Enter or Esc to end a line (P)" aria-label="Pen" aria-pressed="false" data-tool="pen" data-art><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M10 2 L15 11 L12 17 H8 L5 11 Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M10 2 V10.5" stroke="currentColor" stroke-width="1.2"/><circle cx="10" cy="11.3" r="1.3" fill="currentColor"/><path d="M7.5 17.5 H12.5" stroke="currentColor" stroke-width="1.6"/></svg></button><button type="button" class="tool" id="tAngle" title="Angle: drag a line across a fill to set its rows (/; Shift: 15° steps)" aria-label="Angle" aria-pressed="false" data-tool="angle" data-art><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M3 11 L11 3 M3 17 L17 3 M9 17 L17 9" stroke="currentColor" stroke-width="1.1"/><circle cx="3.5" cy="16.5" r="1.6" fill="currentColor"/></svg></button><button type="button" class="tool" id="tEyedrop" title="Eyedropper: click an object to give its thread and style to the picked one (E; Alt-click: the other way)" aria-label="Eyedropper" aria-pressed="false" data-tool="eyedrop" data-art><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M12.5 3.5 a2.1 2.1 0 0 1 3 3 L14 8 L12 6 Z" fill="currentColor"/><path d="M11 5 L15 9 M13 7 L6 14 L4 16.5 L3.5 16 L6 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg></button><button type="button" class="tool" id="tHand" title="Hand: drag to move the view (H)" aria-label="Hand: drag to move the view" aria-pressed="false" data-tool="hand"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M7 10 V4.5 a1.2 1.2 0 0 1 2.4 0 V9 M9.4 9 V3.5 a1.2 1.2 0 0 1 2.4 0 V9 M11.8 9 V4.5 a1.2 1.2 0 0 1 2.4 0 V10 M14.2 10 V7 a1.2 1.2 0 0 1 2.4 0 V12 c0 3.5 -2.4 6 -5.6 6 c-2.6 0 -3.8 -1.2 -5.2 -3.4 L3.6 11 a1.2 1.2 0 0 1 2 -1.3 L7 11.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg></button><button type="button" class="tool" id="tMeasure" title="Measure: drag between two points (I)" aria-label="Measure" aria-pressed="false" data-tool="measure"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M2.5 13.5 L13.5 2.5 L17.5 6.5 L6.5 17.5 Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M5 11 L6.8 12.8 M7.5 8.5 L8.7 9.7 M10 6 L11.8 7.8 M12.5 3.5 L13.7 4.7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></button><i class="sep"></i><button type="button" class="tool" id="tZoomIn" title="Zoom in (+)" aria-label="Zoom in" ><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 13 L17.5 17.5 M6.5 9 H11.5 M9 6.5 V11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><button type="button" class="tool" id="tZoomOut" title="Zoom out (−)" aria-label="Zoom out" ><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 13 L17.5 17.5 M6.5 9 H11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><button type="button" class="tool" id="tFit" title="Fit in view (0)" aria-label="Fit in view" ><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 7 V3 H7 M13 3 H17 V7 M17 13 V17 H13 M7 17 H3 V13" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="7" y="7" width="6" height="6" fill="currentColor"/></svg></button><button type="button" class="tool" id="tGrid" title="Grid (G)" aria-label="Grid" aria-pressed="false"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3 7.7 H17 M3 12.3 H17 M7.7 3 V17 M12.3 3 V17" stroke="currentColor" stroke-width="1"/></svg></button><button type="button" class="tool" id="tRulers" title="Rulers (R)" aria-label="Rulers" aria-pressed="true"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 3 H17 V7 H7 V17 H3 Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M10 3 V5.2 M13.5 3 V5.2 M3 10 H5.2 M3 13.5 H5.2" stroke="currentColor" stroke-width="1.2"/></svg></button><button type="button" class="tool" id="tSmart" title="Smart guides: snap to other objects while moving (U; hold Alt to move freely)" aria-label="Smart guides" aria-pressed="true"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><rect x="3" y="3.5" width="6" height="6" fill="currentColor"/><rect x="11" y="10.5" width="6" height="6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M11 2 V18" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 1.6"/></svg></button><button type="button" class="tool" id="tNeedles" title="Needle points: a dot at every stitch (N)" aria-label="Needle points" aria-pressed="false"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 15 L8 6 L12 13 L17 4" fill="none" stroke="currentColor" stroke-width="1.1"/><circle cx="3" cy="15" r="1.8" fill="currentColor"/><circle cx="8" cy="6" r="1.8" fill="currentColor"/><circle cx="12" cy="13" r="1.8" fill="currentColor"/><circle cx="17" cy="4" r="1.8" fill="currentColor"/></svg></button><button type="button" class="tool" id="tOrder" title="Sewing order: number the objects where each starts, and mark the design's first and last stitch (O)" aria-label="Sewing order" aria-pressed="false"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="5.5" cy="5.5" r="3.6" fill="currentColor"/><circle cx="14.5" cy="14.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8.5 8.5 L11.6 11.6" stroke="currentColor" stroke-width="1.4" stroke-dasharray="1.6 1.4"/></svg></button><i class="sep art"></i><button type="button" class="tool" id="turnL" title="Turn left 90° ([)" aria-label="Turn left 90°" data-art><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 9 A6 6 0 1 1 7 14.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M2.5 6 L5 9.5 L8.5 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg></button><button type="button" class="tool" id="turnR" title="Turn right 90° (])" aria-label="Turn right 90°" data-art><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M15 9 A6 6 0 1 0 13 14.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M17.5 6 L15 9.5 L11.5 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg></button><button type="button" class="tool" id="mirror" title="Mirror (M)" aria-label="Mirror" aria-pressed="false" data-art><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M10 2 V18" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 1.5"/><path d="M8 5 L3 15 H8 Z" fill="currentColor"/><path d="M12 5 L17 15 H12 Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></button><i class="sep"></i><button type="button" class="tool" id="tUndo" title="Undo (⌘Z)" aria-label="Undo" disabled data-art><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M7 5 L3 9 L7 13 M3 9 H12 a4.5 4.5 0 0 1 0 9 H9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg></button><button type="button" class="tool" id="tRedo" title="Redo (⇧⌘Z)" aria-label="Redo" disabled data-art><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M13 5 L17 9 L13 13 M17 9 H8 a4.5 4.5 0 0 0 0 9 H11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg></button><i class="sep"></i><button type="button" class="tool" id="tPlay" title="Play the stitch-out (Space)" aria-label="Play the stitch-out" ><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M6 4 L16 10 L6 16 Z" fill="currentColor"/></svg></button></div>
+    <div class="shapebar" id="shapeBar" role="group" aria-label="Shape" hidden>
+      <div class="seg" id="shapeKind"><button type="button" data-k="rect" aria-pressed="true">Rect</button><button type="button" data-k="ellipse" aria-pressed="false">Ellipse</button><button type="button" data-k="polygon" aria-pressed="false">Polygon</button><button type="button" data-k="star" aria-pressed="false">Star</button><button type="button" data-k="line" aria-pressed="false">Line</button></div>
+      <label class="sbopt" id="sbRadius"><span>Corners, mm</span><input type="number" id="shRadius" min="0" max="100" step="0.5" value="0" inputmode="decimal"></label>
+      <label class="sbopt" id="sbSides" hidden><span>Sides</span><input type="number" id="shSides" min="3" max="32" step="1" value="6" inputmode="numeric"></label>
+      <label class="sbopt" id="sbPoints" hidden><span>Points</span><input type="number" id="shPoints" min="3" max="32" step="1" value="5" inputmode="numeric"></label>
+      <input type="color" id="shInk" aria-label="Thread colour for new shapes" title="Thread colour for new shapes">
+    </div>
+    <div class="canvasbox"><canvas id="view0" width="600" height="600" aria-label="Stitch preview"></canvas></div>
+    <span class="sizebadge" id="sizeBadge" hidden></span>
+    <span class="zoombadge" id="zoomBadge" hidden></span>
+    <span class="vh" id="measureText" role="status" aria-live="polite"></span>
+    <div class="busymask" id="busyMask" role="status" aria-live="polite" hidden><span class="busytext" id="busyText">Working…</span></div>
+    <label class="drop" id="drop" for="file" tabindex="0" aria-label="Drop your design here, or tap to select a file"><div class="dropempty"><svg class="upicon" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="30" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 30 L17 20 L23 30 L29 20 L35 30" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2"/></svg><b>Drop your design here</b><span>SVG art, or DST, PES, PEC, EXP, JEF, VP3, U01, XXX</span></div></label>
+  </div>
+  <input type="file" id="file" class="vh" accept=".svg,.dst,.pes,.pec,.exp,.jef,.vp3,.u01,.xxx,.json,image/svg+xml,application/json" tabindex="-1" aria-hidden="true">
+  <div class="viewbar" id="viewBar">
+    <div class="seg" id="view" role="group" aria-label="View"><button type="button" data-v="thread" aria-pressed="true">Thread</button><button type="button" data-v="path" aria-pressed="false">Path</button><button type="button" data-v="hoop" aria-pressed="false">Hoop</button><button type="button" data-v="density" aria-pressed="false">Density</button></div>
+    <div class="dlegend" id="dLegend" role="list" aria-label="Layers of thread per 2 mm square" hidden></div>
+    <div class="fabrics" id="fabrics" role="group" aria-label="Fabric colour"></div>
+    <label class="units"><span class="lab">Units</span><select id="units"><option value="mm">mm</option><option value="cm">cm</option><option value="in">in</option></select></label>
+  </div>
+  <div class="timeline" id="timeline" hidden>
+    <button type="button" id="tlPlay" aria-label="Play the sewing order">▶</button>
+    <input type="range" id="tlRange" min="0" max="1" step="1" value="1" aria-label="Stitches sewn so far">
+    <output id="tlText" for="tlRange"></output>
+  </div>
+  <section class="rating" id="rating" aria-label="Checks">
+    <button type="button" class="drate" id="dRate" aria-expanded="false" aria-controls="rData"><span class="mrde" id="mrDe">No design yet</span><span class="mrchk" id="mrChk"></span><span class="mrarr" aria-hidden="true">▾</span></button>
+    <div class="rdata" id="rData">
+      <div class="stats">
+        <div><span class="lab">Size, mm</span><b id="sSize">–</b></div>
+        <div><span class="lab">Stitches</span><b id="sSt">–</b></div>
+        <div><span class="lab">Colours</span><b id="sCol">–</b></div>
+        <div><span class="lab">Cuts</span><b id="sCut">–</b></div>
+        <div><span class="lab">Run time</span><b id="sRun">–</b></div>
+      </div>
+      <ol class="colours" id="colours" aria-label="Colour sequence"></ol>
+    </div>
+  </section>
+</main>
+
+<aside class="pane side dock" id="paneSide" aria-label="Panels">
+  <section class="panel" id="pnLayers">
+    <button type="button" class="phead" aria-expanded="true" aria-controls="pbLayers"><span>Layers</span><span class="pcount" id="layerCount"></span><span class="parr" aria-hidden="true">▾</span></button>
+    <div class="pbody" id="pbLayers">
+      <ol class="objs" id="objs" aria-label="Objects in sewing order"></ol>
+      <div class="lyacts" id="lyActs"><button type="button" id="lyDup" title="Duplicate (⌘D)">Duplicate</button><button type="button" id="lyCopy" title="Copy (⌘C)">Copy</button><button type="button" id="lyPaste" title="Paste (⌘V)">Paste</button><button type="button" id="lyDel" title="Delete: a copy is removed, the art's own objects are not sewn">Delete</button></div>
+      <p class="small pnote">Top of the list is sewn first. Tick to sew, arrows to sew earlier or later, the lock to keep it from being picked on the design or moved.</p>
+    </div>
+  </section>
+  <section class="panel" id="pnDesign">
+    <button type="button" class="phead" aria-expanded="true" aria-controls="pbDesign"><span>Design</span><span class="pcount" id="dsTitle"></span><span class="parr" aria-hidden="true">▾</span></button>
+    <div class="pbody" id="pbDesign">
+      <div class="dsbtns"><button type="button" id="dsGroup" title="Sew each thread's objects together, where that changes nothing on top">Group colours</button><button type="button" id="dsSimplify" title="Merge alike threads, take out tiny objects, sew across short gaps">Simplify design…</button></div>
+      <label class="chk" title="Fill hidden under an object sewn later, of any colour, is not sewn; 0.5 mm is kept under the top object's edge"><input type="checkbox" id="dsOverlaps"> Remove overlaps</label>
+      <p class="small pnote" id="dsNote" role="status"></p>
+    </div>
+  </section>
+  <section class="panel" id="pnTransform">
+    <button type="button" class="phead" aria-expanded="true" aria-controls="pbTransform"><span>Transform</span><span class="pcount" id="tfTitle"></span><span class="parr" aria-hidden="true">▾</span></button>
+    <div class="pbody" id="pbTransform">
+      <p class="small pnote" id="tfEmpty">Pick an object, then drag it, its handles, or the round handle above it to turn it. Arrow keys nudge 0.1 mm (Shift: 1 mm).</p>
+      <div class="tfgrid" id="tfFields" hidden>
+        <label class="field"><span class="lab">X, <span data-unit>mm</span></span><input type="number" id="tfX" step="0.1" inputmode="decimal"></label>
+        <label class="field"><span class="lab">Y, <span data-unit>mm</span></span><input type="number" id="tfY" step="0.1" inputmode="decimal"></label>
+        <label class="field"><span class="lab">W, <span data-unit>mm</span></span><input type="number" id="tfW" step="0.1" min="0.5" inputmode="decimal"></label>
+        <label class="field"><span class="lab">H, <span data-unit>mm</span></span><input type="number" id="tfH" step="0.1" min="0.5" inputmode="decimal"></label>
+        <label class="field"><span class="lab">Angle, °</span><input type="number" id="tfA" step="1" inputmode="decimal"></label>
+        <label class="chk tfkeep"><input type="checkbox" id="tfKeep" checked> Keep proportions</label>
+        <button type="button" class="linkbtn tfreset" id="tfReset">Reset position and size</button>
+      </div>
+    </div>
+  </section>
+  <section class="panel" id="pnPath">
+    <button type="button" class="phead" aria-expanded="true" aria-controls="pbPath"><span>Path</span><span class="pcount" id="ptTitle"></span><span class="parr" aria-hidden="true">▾</span></button>
+    <div class="pbody" id="pbPath">
+      <p class="small pnote" id="ptEmpty">Pick a filled shape to combine it with another, offset it or simplify it.</p>
+      <div class="ptgrid" id="ptFields" hidden>
+        <label class="field" id="ptWithF"><span class="lab">With</span><select id="ptWith"></select></label>
+        <div class="ptbtns" id="ptBool"><button type="button" id="ptUnite" title="One shape covering both">Unite</button><button type="button" id="ptMinus" title="The one sewn first, less the one sewn after it">Minus front</button><button type="button" id="ptIntersect" title="Only where they overlap">Intersect</button></div>
+        <div class="ptrow" id="ptOffRow"><label class="field"><span class="lab">Offset, <span data-unit>mm</span></span><input type="number" id="ptOffset" value="1" step="0.1" inputmode="decimal"></label><button type="button" id="ptDoOffset" title="A new shape this far outside it (less than 0: inside), sewn under it">Offset</button></div>
+        <button type="button" id="ptSimplify" title="Drop points within 0.2 mm of the outline">Simplify</button>
+      </div>
+      <div class="ptrow"><button type="button" id="ptClean" title="Take out every object smaller than 1 mm both ways">Clean up specks</button><span class="small" id="ptNote" role="status"></span></div>
+    </div>
+  </section>
+  <section class="panel" id="pnStitch">
+    <button type="button" class="phead" aria-expanded="true" aria-controls="pbStitch"><span>Stitch</span><span class="pcount" id="oeTitle"></span><span class="parr" aria-hidden="true">▾</span></button>
+    <div class="pbody" id="pbStitch">
+      <p class="small pnote" id="oeEmpty">Pick an object in Layers, or tap it on the design.</p>
+      <div class="objedit" id="objEdit" hidden>
+        <div class="field"><label class="lab" for="oeKind">Style</label><select id="oeKind"></select></div>
+        <div class="lyacts oeacts"><button type="button" id="oeCopyStyle" title="Copy how this object is sewn: its style and settings">Copy style</button><button type="button" id="oePasteStyle" title="Copy a style first" disabled>Paste style</button><button type="button" id="oeSame" title="Pick the next object sewn the same way">Select same</button></div>
+        <p class="small pnote" id="oeStyleNote" role="status"></p>
+        <div class="row thread"><input type="color" id="oeColor" aria-label="Thread colour"><span class="small" id="oeThread"></span></div>
+        <div class="two" id="oeFields"></div>
+        <div class="row between advrow"><label class="chk"><input type="checkbox" id="oeAdv"> Show advanced settings</label><span class="small" id="oeAdvNote"></span></div>
+        <div class="sewopts" id="oeSew" role="group" aria-label="How it is sewn"><label class="chk" title="Cut the thread when this object is done"><input type="checkbox" id="oeTrim"> Trim after</label><label class="chk" title="Cut, then stop the machine (to lay fabric or change something by hand)"><input type="checkbox" id="oeStop"> Stop after</label><label class="chk" id="oeRevL" title="Sew the line from its other end (a closed line the other way round)"><input type="checkbox" id="oeRev"> Reverse direction</label></div>
+        <p class="small pnote" id="oeEnds"><span id="oeEndsText"></span> <button type="button" class="linkbtn" id="oeEndsReset">Reset start and end</button></p>
+        <details class="swatches" id="oeSwatch"><summary>Test swatches</summary>
+          <p class="small pnote">Sew this object several times in a grid, one setting stepped from copy to copy, to compare on the fabric.</p>
+          <div class="swgrid">
+            <label class="field swkey"><span class="lab">Setting</span><select id="swKey"></select></label>
+            <label class="field"><span class="lab">From</span><input type="number" id="swFrom" inputmode="decimal"></label>
+            <label class="field"><span class="lab">To</span><input type="number" id="swTo" inputmode="decimal"></label>
+            <label class="field"><span class="lab">Steps</span><input type="number" id="swSteps" min="2" max="25" step="1" value="5" inputmode="numeric"></label>
+          </div>
+          <button type="button" id="swMake">Make swatches</button>
+          <p class="small pnote" id="swNote" role="status"></p>
+        </details>
+        <button type="button" class="linkbtn" id="oeReset">Reset this object</button>
+      </div>
+    </div>
+  </section>
+</aside>
+</div>
+
+<dialog class="etdlg" id="simpDlg" aria-labelledby="simpH">
+  <form method="dialog" class="dlgform">
+    <h2 id="simpH">Simplify design</h2>
+    <p class="small">Each one is a step you can undo.</p>
+    <div class="dlgopt"><label class="chk"><input type="checkbox" id="smMerge"> Merge threads that look alike</label><label class="field"><span class="lab">Threads</span><input type="number" id="smThreads" min="1" max="60" step="1" value="3" inputmode="numeric"></label><span class="small" id="smThreadsNow"></span></div>
+    <div class="dlgopt"><label class="chk"><input type="checkbox" id="smDrop"> Take out objects smaller than this both ways</label><label class="field"><span class="lab">Under, mm</span><input type="number" id="smDropMm" min="0.1" max="20" step="0.1" value="1" inputmode="decimal"></label><span class="small" id="smDropNow"></span></div>
+    <div class="dlgopt"><label class="chk"><input type="checkbox" id="smBridge"> Sew across short gaps instead of cutting</label><label class="field"><span class="lab">Gaps under, mm</span><input type="number" id="smBridgeMm" min="0.5" max="10" step="0.5" value="2" inputmode="decimal"></label><span class="small">A straight running stitch from one piece to the next of the same thread, where the needle would otherwise cut and jump.</span></div>
+    <div class="row dlgbtns"><button type="submit" value="cancel">Cancel</button><button type="submit" class="pri" value="apply" id="smApply">Apply</button></div>
+  </form>
+</dialog>
+
+<nav class="mnav" id="mNav" aria-label="Step navigation"><div class="mprog" id="mProg"><i></i><i></i><i></i><i></i></div><div class="mbtns"><button type="button" id="mBack">← Back</button><button type="button" class="pri" id="mNext">Next</button></div></nav>
+</body>
+</html>

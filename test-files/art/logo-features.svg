@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Test art for the SVG importer: curves, arcs, transforms, styles, units. Written for this project, MIT. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="80mm" height="60mm" viewBox="0 0 320 240">
+  <defs>
+    <linearGradient id="g1"><stop offset="0" stop-color="#b41943"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+  </defs>
+  <rect x="10" y="10" width="300" height="220" rx="24" fill="none" stroke="#0b3162" stroke-width="12"/>
+  <g transform="translate(40 40) scale(1.2)">
+    <path d="M10 60 C 10 10, 90 10, 90 60 S 170 110, 170 60" fill="none" style="stroke:#b41943;stroke-width:2"/>
+    <circle cx="40" cy="90" r="22" fill="url(#g1)"/>
+    <ellipse cx="120" cy="100" rx="30" ry="14" fill="rgb(11,49,98)" transform="rotate(-20 120 100)"/>
+  </g>
+  <path d="M200 40 a30 30 0 1 0 60 0 a30 30 0 1 0 -60 0 Z M215 40 a15 15 0 1 1 30 0 a15 15 0 1 1 -30 0 Z" fill="#0b3162" fill-rule="evenodd"/>
+  <polygon points="40,200 70,150 100,200" fill="#b41943"/>
+  <path d="M130 150 h60 v50 h-60 Z M145 165 h30 v20 h-30 Z" fill="#0b3162"/>
+  <path d="M220 150 l40 0 l0 50 l-40 0 z M230 160 l0 30 l20 0 l0 -30 z" fill="#b41943"/>
+  <polyline points="20,225 60,215 100,225 140,215" fill="none" stroke="black" stroke-width="1"/>
+  <line x1="200" y1="220" x2="300" y2="220" stroke="#0b3162" stroke-width="6"/>
+</svg>
