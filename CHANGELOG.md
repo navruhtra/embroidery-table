@@ -3,6 +3,10 @@
 What changed in the Embroidery Table, in plain words, newest first.
 Versions follow semantic versioning; the number lives in src/version.js.
 
+## Unreleased
+
+- Inches is now the first and default unit (in, mm, cm). Millimetres and centimetres are still there.
+
 ## 0.1.0 (2026-11-20)
 
 First public release. It holds every change since the tool's first

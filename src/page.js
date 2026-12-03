@@ -51,7 +51,7 @@ const st = {
   cap: false,
   view: "thread",
   fabric: store.get("fabric", "#f4f1ea"), // the garment colour behind the thread
-  units: ["mm", "cm", "in"].includes(store.get("units", "mm")) ? store.get("units", "mm") : "mm", // lengths shown in
+  units: ["in", "mm", "cm"].includes(store.get("units", "in")) ? store.get("units", "in") : "in", // inches first and the default // lengths shown in
   upto: null, // the timeline: commands drawn (null: all)
   marks: new Set(),
   step: 1,
